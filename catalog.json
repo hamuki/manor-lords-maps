@@ -8,7 +8,26 @@
     "format":  1,
     "reportUrl":  "https://manor-maps-relay.hamukione.workers.dev",
     "maps":  [
-
+                 {
+                     "id":  "bornholm",
+                     "name":  "Bornholm",
+                     "versions":  [
+                                      {
+                                          "version":  "1.0",
+                                          "exe":  "180080919-166141952",
+                                          "gameVersion":  "0.8.126",
+                                          "gameBuild":  "27597270",
+                                          "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/bornholm-1.0-27597270/bornholm-1.0-27597270.zip",
+                                          "sha256":  "8fac633e0b7424541d6d1c6f4f4ce97f2250dc4ea9ff9dee2be2a216c3ed8415",
+                                          "size":  84575866,
+                                          "notes":  "First release of the Bornholm map.\nEnjoy",
+                                          "date":  "2026-12-25"
+                                      }
+                                  ],
+                     "description":  "The Danish isle of Bornholm is located in the Baltic Sea. Map made by Hamuki with the help of map data from Mapterhorn and OpenStreetMap.",
+                     "credits":  "Terrain: COPERNICUS GLO-30, DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. All rights reserved. Accessed via OpenTopography and AWS Open Data (COPERNICUS full, free and open license); Danmarks Højdemodel - Terræn, Klimadatastyrelsen Danmark (CC BY 4.0). Via Mapterhorn, mapterhorn.com/attribution. Changed for the game.\nTowns, and real roads, water and forests where used: © OpenStreetMap contributors, openstreetmap.org/copyright.\nBuilt on the community map Thrace \u0026 Marmara",
+                     "picture":  "https://raw.githubusercontent.com/hamuki/manor-lords-maps/main/pictures/bornholm.jpg?v=9EDD49B9"
+                 }
              ],
     "tests":  [
 
