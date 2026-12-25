@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits - Manor Maps</title>
+<meta name="theme-color" content="#171b1e">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><nav class="in" aria-label="Main">
+  <a class="home" href="./"><img src="favicon.ico" alt="">Manor Maps</a>
+  <a href="./#maps">Maps</a><a href="./#install">Install</a><a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>
+</nav></header>
+<main class="in plain">
+<h1>Credits</h1>
+<p>Every map also shows its own credits in the launcher and on its page here.</p>
+<h2>Bornholm, as a map and in the picture on the front page</h2>
+<p>Terrain from COPERNICUS GLO-30, DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA, all rights reserved, accessed via OpenTopography and AWS Open Data (<a href="https://github.com/mapterhorn/mapterhorn/blob/main/source-catalog/glo30/LICENSE.pdf">licence</a>), and from <a href="https://dataforsyningen.dk/data/930">Danmarks Højdemodel - Terræn</a>, Klimadatastyrelsen Danmark (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://mapterhorn.com/attribution">Mapterhorn</a>. Changed for the game. Towns, and real roads, water and forests where used: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+<div id="maps"></div>
+<h2>Mods</h2>
+<p>The maps build on the Thrace &amp; Marmara mod.</p>
+</main>
+<script>
+// the credits of every map in the launcher, as they stand there
+fetch("catalog.json", { cache: "no-cache" }).then(r => r.json()).then(c => {
+  for (const m of [...(c.maps || []), ...(c.tests || [])]) {
+    if (!m || !m.credits) continue;
+    const h = document.createElement("h2"), p = document.createElement("p"); h.textContent = m.name || m.id; p.textContent = m.credits; p.style.whiteSpace = "pre-line";
+    document.getElementById("maps").append(h, p);
+  }
+}).catch(() => {});
+</script>
+</body>
+</html>

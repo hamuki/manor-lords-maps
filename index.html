@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manor Maps</title>
+<meta name="description" content="Custom maps for Manor Lords, with a small launcher that downloads them and keeps them up to date.">
+<meta property="og:title" content="Manor Maps">
+<meta property="og:description" content="Custom maps for Manor Lords, with a small launcher that downloads them and keeps them up to date.">
+<meta property="og:image" content="https://hamuki.github.io/manor-lords-maps/hero.jpg">
+<meta name="theme-color" content="#171b1e">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><nav class="in" aria-label="Main">
+  <a class="home" href="#top"><img src="favicon.ico" alt="">Manor Maps</a>
+  <a href="#maps">Maps</a><a href="#install">Install</a><a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>
+</nav></header>
+
+<main id="home">
+  <div class="hero" id="top"><div class="in">
+    <h1>Custom maps for Manor Lords</h1>
+    <p>Settle somewhere new. One small launcher downloads the maps, starts the game and keeps everything up to date.</p>
+    <div class="row">
+      <a class="button download" href="https://github.com/hamuki/manor-lords-maps/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the launcher</a>
+      <a class="button quiet" href="#maps">See the maps</a>
+    </div>
+    <p class="small"><span id="launcher"></span>Free, for Windows 10 and 11. You need Manor Lords on Steam.</p>
+  </div></div>
+
+  <section id="maps"><div class="in">
+    <div class="head"><h2>Maps</h2>
+      <div class="tabs" id="kinds" hidden><button type="button" aria-pressed="true" id="released">Released</button><button type="button" aria-pressed="false" id="testing">In testing</button></div>
+    </div>
+    <p class="soft" id="testnote" hidden>These maps are not finished and can have faults. If you would like to help, open Test maps in the launcher, try one in a new game, and tell us on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a> what you find.</p>
+    <div class="cards" id="list"><p class="empty">Loading the maps...</p></div>
+  </div></section>
+
+  <section id="install"><div class="in">
+    <h2>How to install</h2>
+    <ol class="steps">
+      <li><h3>Get the launcher</h3><p>Download ManorMaps.exe and open it. There is nothing to install, and it finds Manor Lords in your Steam library by itself.</p></li>
+      <li><h3>Download a map</h3><p>Pick one that is ready for your version of the game.</p></li>
+      <li><h3>Press Play</h3><p>The game starts through Steam. Begin a new game on the custom map.</p></li>
+    </ol>
+    <div class="help">
+      <details><summary>Windows shows a warning</summary><p>The launcher has no paid signature, so Windows may say it comes from an unknown publisher. If you downloaded it from this page, choose More info, then Run anyway.</p><p id="sum" hidden>To check the file first, open PowerShell in the folder where it is and type <code style="white-space:nowrap">Get-FileHash ManorMaps.exe</code>. The result must be <code id="hash"></code></p></details>
+      <details><summary>My antivirus reacts to a map</summary><p>The maps need <a href="https://github.com/UE4SS-RE/RE-UE4SS" rel="noopener">UE4SS</a>, a common modding tool for Unreal Engine games. It loads together with the game through a file called dwmapi.dll in the game folder. Some harmful programs load in the same way, so a scanner can be suspicious of it. Please leave your antivirus on. If it blocks something, tell us on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a> which antivirus it was and what it said, and we will look into it.</p></details>
+      <details><summary>The game has been updated</summary><p>Each map is made for one exact version of the game. You see which one with every map. The launcher shows the version you have, and tells you when a map is ready for it after an update.</p></details>
+      <details><summary>What happens to my saves?</summary><p>A save only works with the version of the map it was made on. When a map is updated, the launcher keeps the version you have, and you choose which one you play.</p></details>
+      <details><summary>Back to the normal game</summary><p>Press Play without maps in the launcher. It takes the custom map out and puts back any game files it had moved.</p></details>
+      <details><summary>Can I ask for a certain place?</summary><p>Yes. Press Request a map in the launcher and write which place you would like to settle. You can also talk about it on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<main id="page" hidden><div class="in">
+  <a class="back" href="#maps">&larr; All maps</a>
+  <div class="title"><div><h1 id="name" tabindex="-1"></h1><p id="descr"></p></div><a class="button download" href="https://github.com/hamuki/manor-lords-maps/releases">Get it with the launcher</a></div>
+  <div class="two">
+    <div class="main">
+      <div class="pic" id="pic"></div>
+      <div class="tabs"><button type="button" aria-pressed="true" id="tabversions">Versions</button><button type="button" aria-pressed="false" id="tabcredits">Credits</button></div>
+      <div class="panel" id="versions"></div>
+      <div class="panel" id="credits" hidden><p></p></div>
+    </div>
+    <aside>
+      <div class="panel" id="istest" hidden><h2>This map is being tested</h2><p class="soft">It can have faults, and it can change or disappear. You find it under Test maps in the launcher. Tell us on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a> how it went.</p></div>
+      <div class="panel"><h2>Details</h2><dl id="facts"></dl></div>
+      <div class="panel"><h2>How to play it</h2><p class="soft">Open the launcher, download the map and press Play. Then begin a new game on it. <a href="#install">Installing</a></p></div>
+    </aside>
+  </div>
+</div></main>
+
+<footer><div class="in">
+  <p>Manor Maps is an unofficial fan project and not connected to Slavic Magic or Hooded Horse. The maps build on the Thrace &amp; Marmara mod.</p>
+  <p>Maps of real places use terrain data from <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, including Copernicus GLO-30 and Danmarks Højdemodel, and map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The picture at the top is Bornholm in the game. <a href="credits.html">Full credits</a></p>
+  <p>This page sets no cookies. Map requests and crash reports are sent from the launcher only, through Cloudflare to a private list on GitHub. <a href="https://github.com/hamuki/manor-lords-maps">Manor Maps on GitHub</a></p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside.filter(x => x)); return e; };
+const day = d => { const [y, m, n] = String(d).split("-").map(Number); return y && m && n ? new Date(y, m - 1, n).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; };
+const size = v => v.size ? Math.max(1, Math.round(v.size / 1e6)) + " MB" : "";
+const safe = u => { try { const x = new URL(u, location.href); return x.protocol === "https:" || x.origin === location.origin ? x.href : ""; } catch { return ""; } };
+// the game version as people know it; the build number only if that is missing
+const game = v => v.gameVersion ? "Manor Lords " + v.gameVersion : v.gameBuild ? "game build " + v.gameBuild : "";
+const games = l => [...new Set(l.map(game).filter(Boolean))].map((g, i) => i ? g.replace("Manor Lords ", "") : g).join(", ");
+const press = (on, off) => { on.setAttribute("aria-pressed", "true"); off.setAttribute("aria-pressed", "false"); };
+const good = l => (l || []).filter(m => m && m.id && m.versions && m.versions[0]);
+let maps = [], tests = [], state = "loading";
+
+function picture(m, into) {
+  into.replaceChildren(el("span", "", (m.name || m.id).slice(0, 1)));
+  const src = m.picture && safe(m.picture);
+  if (src) { const i = el("img"); i.alt = "Map of " + (m.name || m.id); i.onerror = () => i.remove(); i.src = src; into.append(i); }
+  return into;
+}
+
+function card(m, test) {
+  const v = m.versions[0], a = el("a", "card", picture(m, el("div", "pic")),
+    el("div", "text", el("h3", "", m.name || m.id), m.description && el("p", "soft", m.description),
+      el("div", "chips", test && el("span", "chip test", "In testing"), games(m.versions) && el("span", "chip game", "For " + games(m.versions)), el("span", "chip", "Version " + v.version), day(v.date) && el("span", "chip", day(v.date)), size(v) && el("span", "chip", size(v)))));
+  a.href = (test ? "#test/" : "#map/") + encodeURIComponent(m.id);
+  return a;
+}
+
+function list(test) {
+  press($(test ? "testing" : "released"), $(test ? "released" : "testing"));
+  $("testnote").hidden = !test;
+  const l = test ? tests : maps;
+  $("list").replaceChildren(...(l.length ? l.map(m => card(m, test)) : [el("p", "empty", state === "failed" ? "The map list could not be loaded. Reload the page to try again." : "The first map is on its way. The launcher tells you as soon as it is out.")]));
+}
+
+function show(m, test) {
+  const v = m.versions[0], seen = new Set();
+  $("name").textContent = m.name || m.id; $("descr").textContent = m.description || ""; picture(m, $("pic")); $("istest").hidden = !test;
+  // a version that was made again for a newer game stands in the list twice
+  const each = m.versions.filter(o => !seen.has(o.version) && seen.add(o.version));
+  $("versions").replaceChildren(...each.map(o => el("div", "version", el("h3", "", o.version, el("span", "", [day(o.date), size(o), "for " + games(m.versions.filter(q => q.version === o.version))].filter(Boolean).join(", "))), el("p", "soft", o.notes || "No notes for this version."))));
+  if (each.length > 1) $("versions").append(el("p", "version soft small", "Earlier versions stay in the launcher, for the saves made on them."));
+  $("credits").firstElementChild.textContent = m.credits || "No credits are listed for this map.";
+  $("facts").replaceChildren(...[["Made for", games(m.versions)], ["Steam build", v.gameBuild], ["Newest version", v.version], ["Released", day(v.date)], ["Download", size(v)]].filter(f => f[1]).map(f => el("div", "", el("dt", "", f[0]), el("dd", "", f[1]))));
+  tab(true);
+}
+function tab(versions) { press($(versions ? "tabversions" : "tabcredits"), $(versions ? "tabcredits" : "tabversions")); $("versions").hidden = !versions; $("credits").hidden = versions; }
+
+// #map/<id> and #test/<id> show one map, everything else is a place on the front page
+function go(first) {
+  const part = location.hash.match(/^#(map|test)\/(.+)$/);
+  let m;
+  if (part) { let id = part[2]; try { id = decodeURIComponent(id); } catch {} m = (part[1] === "test" ? tests : maps).find(q => q.id === id) || maps.find(q => q.id === id); }
+  if (part && state === "loading") return;
+  const was = !$("page").hidden;
+  $("page").hidden = !m; $("home").hidden = !!m;
+  document.title = m ? (m.name || m.id) + " - Manor Maps" : "Manor Maps";
+  if (m) { show(m, !maps.includes(m)); window.scrollTo({ top: 0, behavior: "instant" }); $("name").focus({ preventScroll: true }); }
+  else if (was || first) { const at = $(part ? "maps" : location.hash.slice(1)); if (at && location.hash) at.scrollIntoView({ behavior: "instant" }); }
+}
+
+$("released").onclick = () => list(false); $("testing").onclick = () => list(true);
+$("tabversions").onclick = () => tab(true); $("tabcredits").onclick = () => tab(false);
+addEventListener("hashchange", () => go());
+
+// The same list as the launcher reads, so a published map appears here by itself.
+fetch("catalog.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(c => {
+  const l = c.launcher;
+  if (l && /^https:\/\/github\.com\/hamuki\//.test(l.url)) {
+    document.querySelectorAll(".download").forEach(a => a.href = l.url);
+    $("launcher").textContent = "Version " + l.version + ". ";
+    $("sum").hidden = false; $("hash").textContent = l.sha256.toUpperCase();
+  }
+  maps = good(c.maps); tests = good(c.tests); state = "ready";
+  $("kinds").hidden = !tests.length; $("testing").textContent = "In testing (" + tests.length + ")";
+}).catch(() => { state = "failed"; }).then(() => { list(false); go(true); });
+}
+</script>
+</body>
+</html>

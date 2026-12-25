@@ -1,0 +1,16 @@
+{
+    "launcher":  {
+                     "notes":  "Shows for which version of Manor Lords each map is made",
+                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-1.2.0/ManorMaps.exe",
+                     "version":  "1.2.0",
+                     "sha256":  "33263c1b271c4de94a5b921be1d90fe4c7c9ef64171f9b3bf11e5fc23a7da36b"
+                 },
+    "format":  1,
+    "reportUrl":  "https://manor-maps-relay.hamukione.workers.dev",
+    "maps":  [
+
+             ],
+    "tests":  [
+
+              ]
+}
