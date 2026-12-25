@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install without the launcher - Manor Maps</title>
+<meta name="description" content="How to install a custom map for Manor Lords by hand: download the zip, copy one folder, play.">
+<meta name="theme-color" content="#171b1e">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><nav class="in" aria-label="Main">
+  <a class="home" href="./"><img src="favicon.ico" alt="">Manor Maps</a>
+  <a href="./#maps">Maps</a><a href="./#install">Install</a><a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>
+</nav></header>
+<main class="in plain">
+<h1>Install without the launcher</h1>
+<p>You download a zip file and copy one folder into the game. It is the same map as in the launcher. The difference is that you do updates and removing yourself.</p>
+
+<ol class="guide">
+  <li><h2>Check your game version</h2>
+    <p>A map works with one exact version of Manor Lords. Compare the version below with the one your game shows. If they are different, wait for an update of the map.</p></li>
+  <li><h2>Download the map</h2>
+    <div class="files" id="files"><p>The list of maps is loading. You also find the zip files under <a href="https://github.com/hamuki/manor-lords-maps/releases">Releases on GitHub</a>.</p></div></li>
+  <li><h2>Unpack the zip</h2>
+    <p>Close Manor Lords. Right-click the zip file, choose Extract All and open the new folder. It holds a folder called <code>ManorLords</code> and a small file, <code>package.json</code>, which you don't need.</p></li>
+  <li><h2>Open the game folder</h2>
+    <p>In Steam, right-click Manor Lords, then choose Manage and Browse local files. You are in the right place if you see <code>ManorLords.exe</code> and a folder called <code>ManorLords</code>.</p></li>
+  <li><h2>Copy the map into the game</h2>
+    <p>Copy the <code>ManorLords</code> folder from the zip into the game folder, next to <code>ManorLords.exe</code>. Windows puts the two folders together. None of the game's own files are replaced.</p>
+    <p class="note">If Windows asks to replace files, you already have another mod or map. Read <a href="#mods">Other mods</a> or <a href="#update">Update or change the map</a> first.</p></li>
+  <li><h2>Play</h2>
+    <p>Start the game from Steam and begin a new game. In Game Setup, choose the custom map under Map Selection.</p></li>
+</ol>
+
+<h2 id="update">Update or change the map</h2>
+<p>Only one custom map can be in the game at a time. Close the game, remove the old map as described below, then copy the new one in. A save only works with the version of the map it was made on, so keep the old zip file if you want to go on with an old save.</p>
+
+<h2 id="remove">Remove the map</h2>
+<p>Close the game and delete these from the game folder. Your saves stay, but a save made on the map can't be loaded without it.</p>
+<ul class="paths">
+  <li><code>ManorLords\Content\Paks\ThraceMarmaraRiverSlimV21_P.pak</code></li>
+  <li><code>ManorLords\Binaries\Win64\ue4ss</code> <span>the whole folder. If you use other mods, delete only <code>ue4ss\Mods\ThraceMarmara</code></span></li>
+  <li><code>ManorLords\Binaries\Win64\dwmapi.dll</code> <span>keep it if you use other mods</span></li>
+</ul>
+<p>The names come from Thrace &amp; Marmara, the mod that the maps build on.</p>
+
+<h2 id="mods">Other mods</h2>
+<p>The maps use <a href="https://github.com/UE4SS-RE/RE-UE4SS" rel="noopener">UE4SS</a>, and other mods may use it too. If your game already has the folder <code>ManorLords\Binaries\Win64\ue4ss</code>, make a copy of that folder and of <code>dwmapi.dll</code> first. Then copy the map in, but skip <code>mods.txt</code> and <code>UE4SS-settings.ini</code>, so your own lists and settings stay. A map may not work with a different version of UE4SS.</p>
+
+<h2>If something goes wrong</h2>
+<div class="help">
+  <details><summary>The map is not in the list</summary><p>Check that this file exists in the game folder: <code>ManorLords\Content\Paks\ThraceMarmaraRiverSlimV21_P.pak</code>. If you find a folder <code>ManorLords\ManorLords</code> instead, the files were copied one folder too deep.</p></details>
+  <details><summary>The game stopped working after an update of the game</summary><p>The map belongs to the earlier version of the game. Remove it, and copy in the new version when it is ready.</p></details>
+  <details><summary>The game says that a DLL is missing</summary><p>Install the Visual C++ runtime (x64) from <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" rel="noopener">Microsoft</a>.</p></details>
+  <details><summary>My antivirus reacts to the map</summary><p>UE4SS loads together with the game through <code>dwmapi.dll</code>. Some harmful programs load in the same way, so a scanner can be suspicious of it. Please leave your antivirus on, and tell us on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a> which one it was and what it said.</p></details>
+  <details><summary>Check that the zip file is complete</summary><p>Open PowerShell in the folder where the zip is and type <code>Get-FileHash</code> and the name of the file. The result must be the same as here:</p><div id="sums"></div></details>
+</div>
+<p>Still stuck? Ask on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>.</p>
+</main>
+<script>
+// the same list as the launcher reads, so new maps and versions appear here by themselves
+fetch("catalog.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(c => {
+  const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside); return e; };
+  const files = [], sums = [];
+  for (const m of c.maps || []) {
+    const v = m && m.versions && m.versions[0];
+    if (!v || !/^https:\/\/github\.com\/hamuki\//.test(v.url)) continue;
+    const a = el("a", "button", "Download the zip"); a.href = v.url; a.setAttribute("aria-label", "Download the zip of " + (m.name || m.id));
+    files.push(el("div", "file", el("div", "", el("h3", "", (m.name || m.id) + " " + v.version), el("p", "", ["For " + (v.gameVersion ? "Manor Lords " + v.gameVersion : "game build " + v.gameBuild), v.size && Math.max(1, Math.round(v.size / 1e6)) + " MB"].filter(Boolean).join(", "))), a));
+    sums.push(el("p", "", v.url.split("/").pop(), document.createElement("br"), el("code", "", v.sha256.toUpperCase())));
+  }
+  if (files.length) { document.getElementById("files").replaceChildren(...files); document.getElementById("sums").replaceChildren(...sums); }
+}).catch(() => {});
+</script>
+</body>
+</html>
