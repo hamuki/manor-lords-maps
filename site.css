@@ -105,3 +105,15 @@ dl{display:grid;gap:12px}dt{font-size:14px;color:var(--soft)}dd{overflow-wrap:an
   .title .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* installing by hand */
+.more{margin-top:24px}aside .more{margin-top:12px}.zip{display:inline-block;margin-top:8px;font-size:15px}
+.guide{list-style:none;counter-reset:n;margin-top:36px;display:grid;gap:30px}
+.guide>li{counter-increment:n;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:18px}
+.guide>li:before{content:counter(n);grid-row:1/9;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--raised);color:var(--leaf);font-weight:650}
+.guide>li>*{grid-column:2}.guide h2{margin-top:4px}
+.files{display:grid;gap:10px;margin-top:14px;max-width:74ch}.file{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding:18px 20px;border-radius:14px;background:var(--panel)}.file p{margin-top:2px}
+.plain .note{padding:12px 16px;border-radius:10px;background:var(--panel);color:var(--text)}
+.paths{list-style:none;margin-top:14px;display:grid;gap:10px;max-width:74ch;color:var(--soft)}.paths span{display:block;margin-top:2px;font-size:15px}
+.plain .help{margin-top:18px;max-width:820px}.plain .help p{margin-top:0}
+.plain code{background:var(--raised);color:var(--text)}
