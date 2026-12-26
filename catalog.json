@@ -1,9 +1,9 @@
 {
     "launcher":  {
-                     "notes":  "Shows known problems of a map, and is ready for maps that carry their own name in the game folder",
-                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-1.2.2/ManorMaps.exe",
-                     "version":  "1.2.2",
-                     "sha256":  "f1b8c5898e3906076af3b20a1c0ce88951738aa69ee4e35b228856ba32060932"
+                     "notes":  "Shows a warning about crashes with custom maps, and where to report them",
+                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-1.2.3/ManorMaps.exe",
+                     "version":  "1.2.3",
+                     "sha256":  "6e10033d61d7da1aebd06f348193f4aeac74dc32499d95ec47547c498723c813"
                  },
     "format":  1,
     "reportUrl":  "https://manor-maps-relay.hamukione.workers.dev",
