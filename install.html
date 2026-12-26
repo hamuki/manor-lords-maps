@@ -66,7 +66,8 @@
 fetch("catalog.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(c => {
   const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside); return e; };
   const files = [], sums = [];
-  for (const m of c.maps || []) {
+  const first = m => (m.versions || []).map(v => v.date).filter(Boolean).sort()[0] || "";      // the newest map first, as on the front page
+  for (const m of (c.maps || []).map((m, i) => [first(m), i, m]).sort((a, b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : b[1] - a[1]).map(a => a[2])) {
     const v = m && m.versions && m.versions[0];
     if (!v || !/^https:\/\/github\.com\/hamuki\//.test(v.url)) continue;
     const a = el("a", "button", "Download the zip"); a.href = v.url; a.setAttribute("aria-label", "Download the zip of " + (m.name || m.id));
