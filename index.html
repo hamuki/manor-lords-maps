@@ -124,7 +124,7 @@ function show(m, test) {
   $("name").textContent = m.name || m.id; $("descr").textContent = m.description || ""; picture(m, $("pic")); $("istest").hidden = !test;
   // a version that was made again for a newer game stands in the list twice
   const each = m.versions.filter(o => !seen.has(o.version) && seen.add(o.version));
-  $("versions").replaceChildren(...each.map(o => el("div", "version", el("h3", "", o.version, el("span", "", [day(o.date), size(o), "for " + games(m.versions.filter(q => q.version === o.version))].filter(Boolean).join(", "))), el("p", "soft", o.notes || "No notes for this version."), ...files(m, o))));
+  $("versions").replaceChildren(...each.map(o => el("div", "version", el("h3", "", o.version, el("span", "", [day(o.date), size(o), "for " + games(m.versions.filter(q => q.version === o.version))].filter(Boolean).join(", "))), el("p", "soft", o.notes || "No notes for this version."), o.known && el("p", "soft", "Known problems: " + o.known), ...files(m, o))));
   if (each.length > 1) $("versions").append(el("p", "version soft small", "Earlier versions stay in the launcher, for the saves made on them."));
   $("credits").firstElementChild.textContent = m.credits || "No credits are listed for this map.";
   $("facts").replaceChildren(...[["Made for", games(m.versions)], ["Steam build", v.gameBuild], ["Newest version", v.version], ["Released", day(v.date)], ["Size", size(v)], ["Downloads, all versions", counts && loads(m).toLocaleString("en-GB")]].filter(f => f[1]).map(f => el("div", "", el("dt", "", f[0]), el("dd", "", f[1]))));
