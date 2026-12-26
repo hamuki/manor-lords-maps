@@ -13,6 +13,18 @@
                      "name":  "Bornholm",
                      "versions":  [
                                       {
+                                          "version":  "1.2",
+                                          "exe":  "180080919-166141952",
+                                          "gameVersion":  "0.8.126",
+                                          "gameBuild":  "27597270",
+                                          "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/bornholm-1.2-27597270/bornholm-1.2-27597270.zip",
+                                          "sha256":  "146ba6b44fc9fabeeb93225cc73cdb619a6d4537e306205e1dfc91efd155d7ad",
+                                          "size":  84604377,
+                                          "notes":  "Underground water now shows when you look for a place for a well.\nThe map itself is the same, so saves from 1.1 should keep working. A game that was started without underground water still has none.",
+                                          "known":  "",
+                                          "date":  "2026-12-26"
+                                      },
+                                      {
                                           "version":  "1.1",
                                           "exe":  "180080919-166141952",
                                           "gameVersion":  "0.8.126",
