@@ -45,6 +45,18 @@
                      "name":  "New Jersey",
                      "versions":  [
                                       {
+                                          "version":  "1.1",
+                                          "exe":  "180080919-166141952",
+                                          "gameVersion":  "0.8.126",
+                                          "gameBuild":  "27597270",
+                                          "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/newark-1.1-27597270/newark-1.1-27597270.zip",
+                                          "sha256":  "c74a14b4d189977d40b11a3f71740327f9939e5aa0308fb544230f998c6aa3a5",
+                                          "size":  145862861,
+                                          "notes":  "Underground water now shows when you look for a place for a well.\nThe height view now marks high ground. On this map, high ground starts at about 23 m instead of 35 m, so some existing fields and pastures may now count as high ground.\nThe map itself is the same, so saves from 1.0 should keep working. A game that was started without underground water still has none.",
+                                          "known":  "After a rebellion in your zone, the game can stand still for about a minute and a half. It goes on by itself, so wait and do not close it. The same may happen when another lord takes over a zone.",
+                                          "date":  "2026-12-26"
+                                      },
+                                      {
                                           "version":  "1.0",
                                           "exe":  "180080919-166141952",
                                           "gameVersion":  "0.8.126",
