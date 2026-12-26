@@ -13,6 +13,18 @@
                      "name":  "Bornholm",
                      "versions":  [
                                       {
+                                          "version":  "1.1",
+                                          "exe":  "180080919-166141952",
+                                          "gameVersion":  "0.8.126",
+                                          "gameBuild":  "27597270",
+                                          "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/bornholm-1.1-27597270/bornholm-1.1-27597270.zip",
+                                          "sha256":  "dc2ed2f6602c26891450bdf0657894d82aa49c01edefe252a7b2f1049a53dc9e",
+                                          "size":  84597936,
+                                          "notes":  "Fixes a possible crash when time passes. Start a new game to get the fix.",
+                                          "known":  "",
+                                          "date":  "2026-12-26"
+                                      },
+                                      {
                                           "version":  "1.0",
                                           "exe":  "180080919-166141952",
                                           "gameVersion":  "0.8.126",
