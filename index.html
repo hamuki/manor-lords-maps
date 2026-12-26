@@ -94,6 +94,9 @@ const game = v => v.gameVersion ? "Manor Lords " + v.gameVersion : v.gameBuild ?
 const games = l => [...new Set(l.map(game).filter(Boolean))].map((g, i) => i ? g.replace("Manor Lords ", "") : g).join(", ");
 const press = (on, off) => { on.setAttribute("aria-pressed", "true"); off.setAttribute("aria-pressed", "false"); };
 const good = l => (l || []).filter(m => m && m.id && m.versions && m.versions[0]);
+// the newest map first, by the day of its first version: an update does not move a map. On the same day the later one in the list. The launcher sorts in the same way.
+const first = m => m.versions.map(v => v.date).filter(Boolean).sort()[0] || "";
+const newest = l => l.map((m, i) => [first(m), i, m]).sort((a, b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : b[1] - a[1]).map(a => a[2]);
 let maps = [], tests = [], state = "loading", counts = null;
 const times = n => n.toLocaleString("en-GB") + (n === 1 ? " download" : " downloads");
 // all versions of a map together; its files are called <id>-<version>-<game build>.zip
@@ -163,7 +166,7 @@ fetch("catalog.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r.stat
     $("launcher").textContent = "Version " + l.version + ". ";
     $("sum").hidden = false; $("hash").textContent = l.sha256.toUpperCase();
   }
-  maps = good(c.maps); tests = good(c.tests); state = "ready";
+  maps = newest(good(c.maps)); tests = newest(good(c.tests)); state = "ready";
   $("kinds").hidden = !tests.length; $("testing").textContent = "In testing (" + tests.length + ")";
 }).catch(() => { state = "failed"; }).then(() => { list(false); go(true); return count(); }).catch(() => {});
 
