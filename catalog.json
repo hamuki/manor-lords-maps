@@ -1,9 +1,9 @@
 {
     "launcher":  {
-                     "notes":  "A map that was installed in another way is no longer replaced by an older one",
-                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-1.2.1/ManorMaps.exe",
-                     "version":  "1.2.1",
-                     "sha256":  "8a1f46442cc007482c19e896984c88dfd92f15a9a875c38f87892ad4a2cdeb65"
+                     "notes":  "Shows known problems of a map, and is ready for maps that carry their own name in the game folder",
+                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-1.2.2/ManorMaps.exe",
+                     "version":  "1.2.2",
+                     "sha256":  "f1b8c5898e3906076af3b20a1c0ce88951738aa69ee4e35b228856ba32060932"
                  },
     "format":  1,
     "reportUrl":  "https://manor-maps-relay.hamukione.workers.dev",
