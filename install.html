@@ -35,23 +35,23 @@
 </ol>
 
 <h2 id="update">Update or change the map</h2>
-<p>Only one custom map can be in the game at a time. Close the game, remove the old map as described below, then copy the new one in. A save only works with the version of the map it was made on, so keep the old zip file if you want to go on with an old save.</p>
+<p>Only one custom map can be in the game at a time. Close the game, <strong>remove the old map first</strong> as described below, then copy the new one in. Windows does not replace the old map by itself, because each map has its own name, and with two maps the game may crash. A save only works with the version of the map it was made on, so keep the old zip file if you want to go on with an old save.</p>
 
 <h2 id="remove">Remove the map</h2>
-<p>Close the game and delete these from the game folder. Your saves stay, but a save made on the map can't be loaded without it.</p>
+<p>Close the game and delete these from the game folder. The first two carry the name of the map; here it is Bornholm. Your saves stay, but a save made on the map can't be loaded without it.</p>
 <ul class="paths">
-  <li><code>ManorLords\Content\Paks\ThraceMarmaraRiverSlimV21_P.pak</code></li>
-  <li><code>ManorLords\Binaries\Win64\ue4ss</code> <span>the whole folder. If you use other mods, delete only <code>ue4ss\Mods\ThraceMarmara</code></span></li>
+  <li><code>ManorLords\Content\Paks\Bornholm_P.pak</code></li>
+  <li><code>ManorLords\Binaries\Win64\ue4ss</code> <span>the whole folder. If you use other mods, delete only <code>ue4ss\Mods\Bornholm</code></span></li>
   <li><code>ManorLords\Binaries\Win64\dwmapi.dll</code> <span>keep it if you use other mods</span></li>
 </ul>
-<p>The names come from Thrace &amp; Marmara, the mod that the maps build on.</p>
+<p>Do you have Bornholm 1.0? In that version the names are <code>ThraceMarmaraRiverSlimV21_P.pak</code> and <code>ue4ss\Mods\ThraceMarmara</code>.</p>
 
 <h2 id="mods">Other mods</h2>
 <p>The maps use <a href="https://github.com/UE4SS-RE/RE-UE4SS" rel="noopener">UE4SS</a>, and other mods may use it too. If your game already has the folder <code>ManorLords\Binaries\Win64\ue4ss</code>, make a copy of that folder and of <code>dwmapi.dll</code> first. Then copy the map in, but skip <code>mods.txt</code> and <code>UE4SS-settings.ini</code>, so your own lists and settings stay. A map may not work with a different version of UE4SS.</p>
 
 <h2>If something goes wrong</h2>
 <div class="help">
-  <details><summary>The map is not in the list</summary><p>Check that this file exists in the game folder: <code>ManorLords\Content\Paks\ThraceMarmaraRiverSlimV21_P.pak</code>. If you find a folder <code>ManorLords\ManorLords</code> instead, the files were copied one folder too deep.</p></details>
+  <details><summary>The map is not in the list</summary><p>Check that the file of the map exists in the game folder, for example <code>ManorLords\Content\Paks\Bornholm_P.pak</code>. If you find a folder <code>ManorLords\ManorLords</code> instead, the files were copied one folder too deep.</p></details>
   <details><summary>The game stopped working after an update of the game</summary><p>The map belongs to the earlier version of the game. Remove it, and copy in the new version when it is ready.</p></details>
   <details><summary>The game says that a DLL is missing</summary><p>Install the Visual C++ runtime (x64) from <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" rel="noopener">Microsoft</a>.</p></details>
   <details><summary>My antivirus reacts to the map</summary><p>UE4SS loads together with the game through <code>dwmapi.dll</code>. Some harmful programs load in the same way, so a scanner can be suspicious of it. Please leave your antivirus on, and tell us on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a> which one it was and what it said.</p></details>
