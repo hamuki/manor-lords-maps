@@ -88,5 +88,43 @@
              ],
     "tests":  [
 
-              ]
+              ],
+    "features":  {
+                     "versions":  [
+                                      {
+                                          "version":  "1.0",
+                                          "exe":  "180080919-166141952",
+                                          "gameVersion":  "0.8.126",
+                                          "gameBuild":  "27597270",
+                                          "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/features-1.0-27597270/features-1.0-27597270.zip",
+                                          "sha256":  "4d57ddc692b0da4e7d6850b2e641acc07faad16afd4381abfa9ab0ca809912d6",
+                                          "size":  313233056,
+                                          "notes":  "New Horizons, the first version of the modpack: seven new buildings, six new goods, four ships, trade with foreign ports, storms and breakwaters.",
+                                          "date":  "2027-01-01",
+                                          "features":  [
+                                                           {
+                                                               "id":  "shipping",
+                                                               "name":  "New Horizons",
+                                                               "description":  "Make rope, sails, pitch and anchors, build boats at the shipyard, and let sailors carry goods between your harbours and to foreign ports. New, so expect bugs.",
+                                                               "known":  "This is the first version. Many years of play and more than 10 ships have not been tested yet. A Harbour holds 500 pieces: when it is full, trade waits until goods are carried away. After loading, a ship can appear in another place on its way; its goods are not affected.",
+                                                               "sea":  true,
+                                                               "test":  false,
+                                                               "options":  [
+                                                                               {
+                                                                                   "id":  "storms",
+                                                                                   "name":  "Storms",
+                                                                                   "description":  "About one loaded trip in ten meets a storm and loses a quarter of its cargo. Very rarely a ship sinks, with its cargo and sailors. A burning Lighthouse halves the danger.",
+                                                                                   "on":  true
+                                                                               }
+                                                                           ],
+                                                               "maps":  [
+                                                                            "Bornholm",
+                                                                            "New Jersey",
+                                                                            "The Forgotten Isles"
+                                                                        ]
+                                                           }
+                                                       ]
+                                      }
+                                  ]
+                 }
 }
