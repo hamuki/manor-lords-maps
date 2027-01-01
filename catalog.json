@@ -1,9 +1,9 @@
 {
     "launcher":  {
-                     "notes":  "New look, grid or list view, and the newest map first",
-                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-1.3.0/ManorMaps.exe",
-                     "version":  "1.3.0",
-                     "sha256":  "fe3571d3671a0dbad813e676f99aad2b45814ed4c2eb0397c0f9bbf404a66fbd"
+                     "version":  "2.0.0",
+                     "url":  "https://github.com/hamuki/manor-lords-maps/releases/download/launcher-2.0.0/BendixensDominion.exe",
+                     "sha256":  "acff3d9a5f20f27c87b056d215e3dcf1173fefa6a2fbfb4920de7cbc6260fb61",
+                     "notes":  "Manor Maps is now Bendixen\u0027s Dominion, with a new look and the New Horizons modpack"
                  },
     "format":  1,
     "reportUrl":  "https://manor-maps-relay.hamukione.workers.dev",
