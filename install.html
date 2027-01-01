@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Install without the launcher - Manor Maps</title>
+<title>Install without the launcher - Bendixen's Dominion</title>
 <meta name="description" content="How to install a custom map for Manor Lords by hand: download the zip, copy one folder, play.">
-<meta name="theme-color" content="#171b1e">
+<meta name="theme-color" content="#251a12">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header><nav class="in" aria-label="Main">
-  <a class="home" href="./"><img src="favicon.ico" alt="">Manor Maps</a>
-  <a href="./#maps">Maps</a><a href="./#install">Install</a><a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>
+  <a class="home" href="./"><img src="img/logo.webp" alt="">Bendixen's Dominion</a>
+  <a href="new-horizons.html">New Horizons</a><a href="./#maps">Maps</a><a href="./#install">Install</a><a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>
 </nav></header>
-<main class="in plain">
+<main class="in"><div class="sheet nail plain">
 <h1>Install without the launcher</h1>
 <p>You download a zip file and copy one folder into the game. It is the same map as in the launcher. The difference is that you do updates and removing yourself.</p>
+<p>This page is about maps. <a href="new-horizons.html">New Horizons</a> needs the launcher, because its switches are there.</p>
 
-<p class="warning">These maps might cause crashes and other instabilities for your game. 99.99% of the time a crash happens using one of these custom maps, the bug is from the mod and not the game itself. Make a crash report via the launcher, don't report the bug to the developers, unless the crash happened in the vanilla game.</p>
+<p class="warn">These maps might cause crashes and other instabilities for your game. 99.99% of the time a crash happens using one of these custom maps, the bug is from the mod and not the game itself. Make a crash report via the launcher, don't report the bug to the developers, unless the crash happened in the vanilla game.</p>
 
 <ol class="guide">
   <li><h2>Check your game version</h2>
@@ -60,7 +61,12 @@
   <details><summary>Check that the zip file is complete</summary><p>Open PowerShell in the folder where the zip is and type <code>Get-FileHash</code> and the name of the file. The result must be the same as here:</p><div id="sums"></div></details>
 </div>
 <p>Still stuck? Ask on <a href="https://discord.gg/fW8HBCsJMQ" rel="noopener">Discord</a>.</p>
-</main>
+</div></main>
+<footer><div class="in"><img src="img/seal.webp" alt="Seal of Bendixen's Dominion" width="150" height="150">
+  <p>Bendixen's Dominion is an unofficial fan project and not connected to Slavic Magic or Hooded Horse. The maps build on the Thrace &amp; Marmara mod.</p>
+  <p>Maps of real places use terrain data from <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, including Copernicus GLO-30 and Danmarks Højdemodel, and map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The pictures of ships, buildings and goods show our own models. <a href="credits.html">Full credits</a></p>
+  <p>This page sets no cookies. Map requests and crash reports are sent from the launcher only, through Cloudflare to a private list on GitHub. The number of downloads comes from GitHub. <a href="https://github.com/hamuki/manor-lords-maps">The project on GitHub</a></p>
+</div></footer>
 <script>
 // the same list as the launcher reads, so new maps and versions appear here by themselves
 fetch("catalog.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(c => {
